@@ -16,6 +16,14 @@ header .tag{display:inline-block;background:#fff36b;color:#0f5c31;font-weight:80
 .slots td.n{text-align:right;white-space:nowrap}
 .slots tr.off td{color:#9aa79f;text-decoration:line-through}
 .slots b.left{color:var(--acc)}
+.ftab{width:100%;border-collapse:collapse;margin:6px 0 6px;background:#fff;font-size:.9rem}
+.ftab th,.ftab td{border:1px solid var(--line);padding:4px 4px;text-align:center;line-height:1.3}
+.ftab th{background:var(--pri);color:#fff;font-size:.85rem;white-space:nowrap}
+.ftab th small{display:block;font-weight:400;font-size:.66rem;opacity:.9}
+.ftab th.d{background:#c0392b}
+.ftab td{font-weight:700;color:var(--pri-d);white-space:nowrap}
+.ftab td.k{font-weight:600;color:var(--txt);background:#f3faf5}
+.ftab td.d{color:#b0471e}
 header .in{max-width:760px;margin:0 auto}
 header h1{margin:0;font-size:1.35rem}
 header .meta{font-size:.9rem;opacity:.95;margin-top:4px}
@@ -91,8 +99,12 @@ details ul{margin:6px 0;padding-left:20px}
     <b>空きレーンのある種目だけ</b>の追加募集です。<b>先着順</b>で、各種目の枠に達したら締め切ります（保留・キャンセル待ちはありません）<br>
     <b>個人での申込のみ</b>（チーム責任者の承認は不要）／追加エントリーは<b>1人1種目まで</b>。<b>12月10日までに申し込み済みの方も、別の種目で申し込めます</b>（2種目目）<br>
     参加資格：高校生を除く、暦年齢18歳以上（2026年12月31日現在）の健康な方<br>
-    参加費（期日前受付）：50m・100m <b>1,500円</b>／200m <b>2,500円</b>／400m <b>3,500円</b>（12月10日までの申込と同じ。受付後にお送りする請求書に従い、<b>12月24日（木）18:00まで</b>にお支払いください。銀行振込ではなく、ウェブ決済の場合は、ウェブ決済手数料 <b>500円</b> が追加で必要です）<br>
-    ※当日受付は1種目につき500円上乗せ（50m・100m 2,000円／200m 3,000円／400m 4,000円）。当日のお支払いは<b>現金のみ</b><br>
+    参加費（1種目）：<b>お支払い方法は3通り</b>で、金額が変わります
+    <table class="ftab"><tr><th>距離</th><th>①<br>銀行振込<small>期日前受付</small></th><th>②<br>ウェブ決済<small>手数料500円込み</small></th><th class="d">③<br>当日受付<small>現金のみ</small></th></tr>
+      <tr><td class="k">50m<br>100m</td><td>1,500円</td><td>2,000円</td><td class="d">2,000円</td></tr>
+      <tr><td class="k">200m</td><td>2,500円</td><td>3,000円</td><td class="d">3,000円</td></tr>
+      <tr><td class="k">400m</td><td>3,500円</td><td>4,000円</td><td class="d">4,000円</td></tr></table>
+    ※①②は、受付後にお送りする請求書に従い、<b>12月24日（木）18:00まで</b>に参加者本人がお支払いください（①は12月10日までの申込と同じ金額。②はウェブ決済手数料500円を含みます）。③は当日、会場の受付でお支払いください（<b>現金のみ</b>）<br>
     ※400m個人メドレー・400m自由形は<b>男女同時レース</b>で、空き枠は男女あわせた人数です<br>
     ※追加の方のレーンは、<b>確定済みの参加者のレーンを変えずに、空いているレーンに入ります</b>。組・レーンはウェブサイト上でお知らせします<br>
     期日前受付は <b>12月16日（水）18:00〜12月23日（水）23:59</b>。当日 <b>12月26日（土）11:30〜12:30</b> は会場の受付（201会議室）でも、空きが残っている種目を受け付けます。<br><b style="color:#b0471e">当日受付は、先着制により、空き枠がなくなった種目への参加はできません。</b>
@@ -198,7 +210,7 @@ details ul{margin:6px 0;padding-left:20px}
   <div class="f" data-f="agree">
     <label class="chk"><input type="checkbox" id="ag1">高校生ではなく、2026年12月31日現在で18歳以上です</label>
     <label class="chk"><input type="checkbox" id="ag2">健康であり、大会要項と日本マスターズ水泳協会の競泳競技規則に従って参加します</label>
-    <label class="chk"><input type="checkbox" id="ag3">参加費は、受付後にお送りする請求書に従い、12月24日（木）18:00までに本人が支払います</label>
+    <label class="chk"><input type="checkbox" id="ag3">参加費は、受付後にお送りする請求書に従い、12月24日（木）18:00までに本人が支払います（銀行振込、またはウェブ決済＝手数料500円が追加）</label>
     <div class="e">すべての確認事項にチェックしてください</div>
   </div>
 </div>
@@ -260,6 +272,7 @@ const GROUP = {11:[11,12], 12:[11,12], 13:[13,14], 14:[13,14]};
 // 開始予定時刻（14:15〜の部は最初の種目だけ記載）
 const START = {1:'14:15', 11:'15:00',12:'15:00', 13:'15:07',14:'15:07', 16:'15:20', 21:'15:40', 24:'15:44', 25:'15:46', 26:'15:48', 27:'16:15', 28:'16:17', 30:'16:19'};
 const fee = d => d>=400?3500:d>=200?2500:1500;   // 期日前受付の参加費（当日受付は＋500円）
+const feeText = f => f.toLocaleString()+'円（銀行振込）／'+(f+500).toLocaleString()+'円（ウェブ決済・手数料500円込み）';
 const progNo = (ev,g) => ev[1] + (g==='男子'?1:0);
 const pad2 = n => String(n).padStart(2,'0');
 
@@ -356,7 +369,7 @@ function fillPrior(){
   sel.innerHTML = '<option value="">申し込み済みの種目を選んでください</option>' + (g ? EVENTS.map(ev=>{ const no=progNo(ev,g); return `<option value="${no}">No.${pad2(no)} ${g} ${ev[0]}</option>`; }).join('') : '');
   sel.value = cur; if(sel.value!==cur) sel.value='';
 }
-function updFee(){ const i=$('event').value; $('fee').textContent = i==='' ? '―' : fee(EVENTS[i][2]).toLocaleString()+'円'; }
+function updFee(){ const i=$('event').value; $('fee').textContent = i==='' ? '―' : feeText(fee(EVENTS[i][2])); }
 
 /* ===== 入力の整形・連動 ===== */
 document.querySelectorAll('input[name=gender]').forEach(r=>r.addEventListener('change',()=>{fillEvents();fillPrior();save();}));
@@ -463,7 +476,7 @@ function rows(d,no,status){
     ['参加種目',`No.${pad2(d.progNo)} ${d.gender} ${d.event}${GROUP[d.progNo]?'（男女同時レース）':''}${START[d.progNo]?'（'+START[d.progNo]+'〜 開始予定）':''}`],
     ['エントリータイム', d.time || '記録なし'],
     ['12月10日までの申込', d.prior==='あり' ? '申し込み済み：'+esc(d.priorEvent||'')+'（今回が2種目目）' : 'なし'],
-    ['参加費', d.fee.toLocaleString()+'円'],
+    ['参加費', feeText(d.fee)],
     ['申告事項', d.declare ? esc(d.declare) : 'なし'],
     d.note?['連絡事項',esc(d.note)]:null
   ].filter(Boolean);
